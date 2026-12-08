@@ -1,151 +1,847 @@
 
+
 <!DOCTYPE html>
+
 <html lang="ko">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>YEO:UN | 향수 원데이클래스</title>
+
 <style>
-* { box-sizing: border-box; }
+
+* {
+
+  box-sizing: border-box;
+
+}
+
 body {
+
   margin: 0;
+
+  padding: 24px 16px;
+
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
+
   background: #f3efe8;
+
   color: #302a25;
+
   font-family: "Noto Sans KR", sans-serif;
+
 }
-.card {
+
+.container {
+
   width: 100%;
-  max-width: 410px;
+
+  max-width: 480px;
+
+  margin: auto;
+
+  padding: 34px 24px;
+
   background: #fffdf9;
-  padding: 34px 26px;
+
   border-radius: 18px;
+
   box-shadow: 0 12px 40px #4b392015;
+
 }
+
 .brand {
+
   text-align: center;
-  letter-spacing: 7px;
-  font-family: Georgia, serif;
-  font-size: 32px;
+
+  font: 36px Georgia, serif;
+
+  letter-spacing: 8px;
+
 }
+
 .sub {
+
   text-align: center;
-  color: #9a8978;
+
+  color: #a18f7d;
+
   font-size: 10px;
+
   letter-spacing: 3px;
-  margin: 10px 0 34px;
+
+  margin: 10px 0 32px;
+
 }
-h2 { text-align: center; font-size: 21px; font-weight: 500; }
-.desc {
+
+h2 {
+
   text-align: center;
-  color: #887e73;
+
+  font-size: 21px;
+
+  font-weight: 500;
+
+}
+
+.intro {
+
+  text-align: center;
+
+  color: #82766a;
+
   font-size: 13px;
-  margin-bottom: 28px;
+
+  line-height: 2;
+
+  margin: 14px 0 35px;
+
 }
-label { display: block; font-size: 13px; margin: 17px 0 8px; }
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #ded6ca;
-  border-radius: 8px;
-  background: transparent;
+
+.section-title {
+
   font-size: 15px;
-  outline-color: #9c8771;
+
+  font-weight: 600;
+
+  margin-bottom: 12px;
+
 }
-.preview {
-  background: #f3efe8;
-  padding: 16px;
-  border-radius: 8px;
-  margin: 24px 0;
-  font-size: 13px;
-  line-height: 1.8;
-  color: #65594d;
-}
-button {
-  width: 100%;
-  padding: 16px;
-  border: 0;
-  border-radius: 8px;
-  background: #302a25;
-  color: white;
-  font-size: 15px;
+
+.employee {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px 12px;
+
+  border-bottom: 1px solid #eee8df;
+
   cursor: pointer;
+
 }
-button:disabled { opacity: .4; cursor: not-allowed; }
-.footer {
+
+.employee:hover {
+
+  background: #f7f3ed;
+
+}
+
+.employee-name {
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+}
+
+.employee-phone {
+
+  color: #968879;
+
+  font-size: 12px;
+
+}
+
+.qr-screen,
+
+.form-screen {
+
+  display: none;
+
+}
+
+.qr-screen {
+
   text-align: center;
-  color: #a3988b;
-  font-size: 11px;
-  margin-top: 20px;
+
+  padding: 20px 5px;
+
 }
+
+.qr-name {
+
+  font-size: 22px;
+
+  font-weight: 600;
+
+  margin-bottom: 8px;
+
+}
+
+.qr-phone {
+
+  color: #968879;
+
+  font-size: 14px;
+
+  margin-bottom: 24px;
+
+}
+
+.qr-box {
+
+  display: flex;
+
+  justify-content: center;
+
+  width: fit-content;
+
+  margin: 0 auto 20px;
+
+  padding: 18px;
+
+  background: white;
+
+  border: 1px solid #eee8df;
+
+  border-radius: 12px;
+
+}
+
+.qr-box img {
+
+  display: block;
+
+  width: 220px;
+
+  height: 220px;
+
+}
+
+.guide {
+
+  color: #82766a;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  text-align: center;
+
+}
+
+.form-screen {
+
+  padding: 5px 0;
+
+}
+
+.form-title {
+
+  text-align: center;
+
+  font-size: 21px;
+
+  font-weight: 500;
+
+  margin-bottom: 8px;
+
+}
+
+.form-subtitle {
+
+  text-align: center;
+
+  color: #968879;
+
+  font-size: 13px;
+
+  margin-bottom: 28px;
+
+}
+
+.selected-person {
+
+  padding: 15px;
+
+  background: #f3efe8;
+
+  border-radius: 9px;
+
+  margin-bottom: 24px;
+
+  text-align: center;
+
+  font-size: 14px;
+
+}
+
+label {
+
+  display: block;
+
+  font-size: 13px;
+
+  margin: 18px 0 8px;
+
+}
+
+input,
+
+select {
+
+  width: 100%;
+
+  padding: 14px;
+
+  border: 1px solid #ded6ca;
+
+  border-radius: 8px;
+
+  background: #fffdf9;
+
+  color: #302a25;
+
+  font-size: 14px;
+
+  outline-color: #9c8771;
+
+}
+
+.primary-button,
+
+.back-button {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+}
+
+.primary-button {
+
+  margin-top: 28px;
+
+  background: #302a25;
+
+  color: white;
+
+}
+
+.back-button {
+
+  margin-top: 14px;
+
+  background: #eee8df;
+
+  color: #302a25;
+
+}
+
+.footer {
+
+  text-align: center;
+
+  color: #a3988b;
+
+  font-size: 11px;
+
+  margin-top: 35px;
+
+  letter-spacing: 1px;
+
+}
+
 </style>
+
 </head>
+
 <body>
-<main class="card">
+
+<main class="container">
+
   <div class="brand">YEO:UN</div>
+
   <div class="sub">SCENT EXPERIENCE</div>
 
-  <h2>나만의 향을 만들어 보세요</h2>
-  <p class="desc">향수 원데이클래스 신청</p>
+  <!-- 브랜드 소개 -->
 
-  <form id="applyForm">
-    <label for="name">이름</label>
-    <input id="name" type="text" placeholder="이름을 입력해 주세요"
-      maxlength="20" required>
+  <section id="introSection">
 
-    <label for="age">나이</label>
-    <input id="age" type="number" placeholder="나이를 입력해 주세요"
-      min="1" max="120" required>
+    <h2>향으로 기억되는 순간, 여운</h2>
 
-    <div class="preview">
-      <strong>전송될 문자</strong>
-      <p id="preview">안녕하세요 xx살 ㅇㅇㅇ입니다 향수 원데이클래스 희망합니다</p>
+    <p class="intro">
+
+      여운은 나만의 향을 만들고,<br>
+
+      소중한 순간을 향기로 기억하는 곳입니다.<br>
+
+      나만의 취향을 담은 향수 원데이클래스를<br>
+
+      경험해 보세요.
+
+    </p>
+
+  </section>
+
+  <!-- 직원 목록 -->
+
+  <section id="employeeSection">
+
+    <div class="section-title">담당자 선택</div>
+
+    <div id="employees"></div>
+
+  </section>
+
+  <!-- 선택한 직원 QR 화면 -->
+
+  <section id="qrScreen" class="qr-screen">
+
+    <div class="qr-name" id="qrName"></div>
+
+    <div class="qr-phone" id="qrPhone"></div>
+
+    <div class="qr-box">
+
+      <img id="qrImage" alt="담당자 신청 QR코드">
+
     </div>
 
-    <button id="sendButton" type="submit" disabled>
-      문자로 신청하기
-    </button>
-  </form>
+    <p class="guide">
 
-  <div class="footer">
-    YEO:UN PERFUME · 향은 사라져도 기억은 머뭅니다.
-  </div>
+      QR코드를 스캔하면<br>
+
+      원데이클래스 신청 페이지가 열립니다.
+
+    </p>
+
+    <button class="back-button" onclick="showEmployees()">
+
+      목록으로 돌아가기
+
+    </button>
+
+  </section>
+
+  <!-- 신청서 화면 -->
+
+  <section id="formScreen" class="form-screen">
+
+    <div class="form-title">원데이클래스 신청</div>
+
+    <div class="form-subtitle">
+
+      나만의 향기를 만들어 보세요.
+
+    </div>
+
+    <div class="selected-person">
+
+      담당자: <strong id="selectedName"></strong>
+
+    </div>
+
+    <form id="applicationForm">
+
+      <label for="applicantName">이름</label>
+
+      <input
+
+        id="applicantName"
+
+        type="text"
+
+        placeholder="이름을 입력해 주세요"
+
+        maxlength="30"
+
+        required
+
+      >
+
+      <label for="applicantAge">나이</label>
+
+      <input
+
+        id="applicantAge"
+
+        type="number"
+
+        min="1"
+
+        max="120"
+
+        placeholder="나이를 입력해 주세요"
+
+        required
+
+      >
+
+      <label for="applicantDay">희망 요일</label>
+
+      <select id="applicantDay" required>
+
+        <option value="">요일을 선택해 주세요</option>
+
+        <option>월요일</option>
+
+        <option>화요일</option>
+
+        <option>수요일</option>
+
+        <option>목요일</option>
+
+        <option>금요일</option>
+
+        <option>토요일</option>
+
+        <option>일요일</option>
+
+      </select>
+
+      <label for="applicantTime">희망 시간</label>
+
+      <input
+
+        id="applicantTime"
+
+        type="time"
+
+        required
+
+      >
+
+      <button class="primary-button" type="submit">
+
+        문자로 신청하기
+
+      </button>
+
+    </form>
+
+    <button class="back-button" onclick="showEmployees()">
+
+      처음으로 돌아가기
+
+    </button>
+
+  </section>
+
+  <div class="footer">YEO:UN PERFUME</div>
+
 </main>
 
 <script>
-const nameInput = document.getElementById("name");
-const ageInput = document.getElementById("age");
-const preview = document.getElementById("preview");
-const sendButton = document.getElementById("sendButton");
 
-function makeMessage() {
-  const name = nameInput.value.trim();
-  const age = ageInput.value.trim();
+/* 사이트 주소 */
 
-  preview.textContent = `안녕하세요 ${age || "xx"}살 ${name || "ㅇㅇㅇ"}입니다 향수 원데이클래스 희망합니다`;
+const SITE_URL =
 
-  sendButton.disabled = !name || !age ||
-    Number(age) < 1 || Number(age) > 120;
+  "https://oh0308000-ui.github.io/horrorhouse/";
+
+/* 직원 정보 */
+
+const employees = [
+
+  { name: "심우선", phone: "010-6353-4720" },
+
+  { name: "홍주영", phone: "010-4507-9775" },
+
+  { name: "김재민", phone: "010-9206-1396" },
+
+  { name: "오예람", phone: "010-8424-0663" },
+
+  { name: "김한나", phone: "010-8374-6100" },
+
+  { name: "김원의", phone: "010-2959-4336" },
+
+  { name: "강다혁", phone: "010-2754-8809" },
+
+  { name: "김성연", phone: "010-7557-0036" },
+
+  { name: "김동환", phone: "010-7615-5243" },
+
+  { name: "김민채", phone: "010-3786-3944" }
+
+];
+
+let selectedPerson = null;
+
+/* 화면 요소 */
+
+const introSection =
+
+  document.getElementById("introSection");
+
+const employeeSection =
+
+  document.getElementById("employeeSection");
+
+const qrScreen =
+
+  document.getElementById("qrScreen");
+
+const formScreen =
+
+  document.getElementById("formScreen");
+
+/* 직원 목록 생성 */
+
+const employeeList =
+
+  document.getElementById("employees");
+
+employees.forEach(person => {
+
+  const item = document.createElement("div");
+
+  item.className = "employee";
+
+  const name = document.createElement("span");
+
+  name.className = "employee-name";
+
+  name.textContent = person.name;
+
+  const phone = document.createElement("span");
+
+  phone.className = "employee-phone";
+
+  phone.textContent = person.phone;
+
+  item.appendChild(name);
+
+  item.appendChild(phone);
+
+  item.addEventListener("click", () => {
+
+    showQR(person);
+
+  });
+
+  employeeList.appendChild(item);
+
+});
+
+/* 모든 화면 숨기기 */
+
+function hideAllScreens() {
+
+  introSection.style.display = "none";
+
+  employeeSection.style.display = "none";
+
+  qrScreen.style.display = "none";
+
+  formScreen.style.display = "none";
+
 }
 
-nameInput.addEventListener("input", makeMessage);
-ageInput.addEventListener("input", makeMessage);
+/* 처음 화면 */
 
-document.getElementById("applyForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+function showEmployees() {
 
-  const message = `안녕하세요 ${ageInput.value}살 ${nameInput.value.trim()}입니다 향수 원데이클래스 희망합니다`;
+  hideAllScreens();
 
-  const separator = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-    ? "&" : "?";
+  introSection.style.display = "block";
 
-  window.location.href =
-    "sms:01084240663" + separator + "body=" +
-    encodeURIComponent(message);
-});
+  employeeSection.style.display = "block";
+
+  selectedPerson = null;
+
+  history.replaceState(null, "", SITE_URL);
+
+  window.scrollTo(0, 0);
+
+}
+
+/* 직원 선택 → QR코드 표시 */
+
+function showQR(person) {
+
+  selectedPerson = person;
+
+  hideAllScreens();
+
+  qrScreen.style.display = "block";
+
+  document.getElementById("qrName").textContent =
+
+    person.name;
+
+  document.getElementById("qrPhone").textContent =
+
+    person.phone;
+
+  /* 직원별 신청 페이지 주소 */
+
+  const qrUrl =
+
+    SITE_URL +
+
+    "?staff=" +
+
+    encodeURIComponent(person.phone.replace(/-/g, ""));
+
+  /* QR 이미지 생성 */
+
+  const qrImage = document.getElementById("qrImage");
+
+  qrImage.src =
+
+    "https://api.qrserver.com/v1/create-qr-code/" +
+
+    "?size=220x220&data=" +
+
+    encodeURIComponent(qrUrl);
+
+  qrImage.onerror = function() {
+
+    qrImage.alt = "QR코드를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.";
+
+  };
+
+  window.scrollTo(0, 0);
+
+}
+
+/* QR 스캔 → 신청서 표시 */
+
+function openApplication(person) {
+
+  selectedPerson = person;
+
+  hideAllScreens();
+
+  formScreen.style.display = "block";
+
+  document.getElementById("selectedName").textContent =
+
+    person.name;
+
+  window.scrollTo(0, 0);
+
+}
+
+/* QR 주소로 들어왔는지 확인 */
+
+function checkStaffLink() {
+
+  const params = new URLSearchParams(location.search);
+
+  const staffPhone = params.get("staff");
+
+  if (!staffPhone) {
+
+    showEmployees();
+
+    return;
+
+  }
+
+  const person = employees.find(p =>
+
+    p.phone.replace(/-/g, "") === staffPhone
+
+  );
+
+  if (person) {
+
+    openApplication(person);
+
+  } else {
+
+    showEmployees();
+
+  }
+
+}
+
+/* 신청서 제출 → 문자 작성 화면 */
+
+document
+
+  .getElementById("applicationForm")
+
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!selectedPerson) return;
+
+    const name =
+
+      document.getElementById("applicantName").value.trim();
+
+    const age =
+
+      document.getElementById("applicantAge").value;
+
+    const day =
+
+      document.getElementById("applicantDay").value;
+
+    const time =
+
+      document.getElementById("applicantTime").value;
+
+    if (!name || !age || !day || !time) {
+
+      alert("모든 항목을 입력해 주세요.");
+
+      return;
+
+    }
+
+    if (Number(age) < 1 || Number(age) > 120) {
+
+      alert("나이를 확인해 주세요.");
+
+      return;
+
+    }
+
+    const message =
+
+      `안녕하세요. ${name}입니다. ${age}살이며, ` +
+
+      `${day} ${time}에 향수 원데이클래스를 희망합니다.`;
+
+    const phone =
+
+      selectedPerson.phone.replace(/-/g, "");
+
+    const isApple =
+
+      /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    const separator = isApple ? "&" : "?";
+
+    const smsUrl =
+
+      "sms:" + phone +
+
+      separator + "body=" +
+
+      encodeURIComponent(message);
+
+    window.location.href = smsUrl;
+
+  });
+
+/* 최초 접속 */
+
+checkStaffLink();
+
 </script>
+
 </body>
+
 </html>
